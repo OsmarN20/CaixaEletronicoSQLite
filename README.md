@@ -6,4 +6,4 @@ Como roda:
 
 1 - Abra o CaixaEletronicoSQLite.slnx
 
-2 - Aperte F5 ou nas opções de inicialização do Visual Studio ou Vs.Code
+2 - Aperte F5 ou inicie nas opções de inicialização do Visual Studio ou Vs.Code
