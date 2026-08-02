@@ -47,47 +47,15 @@
             }
         }
 
-        public void Depositar(decimal valor)
+
+        public void DicionarSaldo(decimal valor)
         {
             Saldo += valor;
         }
 
-        public bool Sacar(decimal valor)
+        public void RemoverSaldo(decimal valor)
         {
-            if (valor <= 0)
-            {
-                return false;
-            }
-
-            if (Saldo < valor)
-            {
-                return false;
-            }
-
             Saldo -= valor;
-
-            return true;
-        }
-
-        public bool Transferir(decimal valor)
-        {
-            if (valor <= 0)
-            {
-                return false;
-            }
-            if (Saldo < valor)
-            {
-                return false;
-            }
-
-            Saldo -= valor;
-
-            return true;
-        }
-
-        public void ReceberTransferencia(decimal valor)
-        {
-            Saldo += valor;
         }
 
     }

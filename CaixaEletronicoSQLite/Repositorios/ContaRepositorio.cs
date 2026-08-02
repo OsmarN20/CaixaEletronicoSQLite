@@ -9,6 +9,8 @@ namespace CaixaEletronicoSQLite.Repositorios
 
         private readonly CaixaDados _caixaDados = new CaixaDados();
 
+        private readonly Transacao _Transacao = new Transacao();
+
 
         //Construtor para criar o banco de dados e carregar as contas existentes
         public ContaRepositorio()
@@ -213,7 +215,7 @@ namespace CaixaEletronicoSQLite.Repositorios
                                 return;
                             }
 
-                            conta.Depositar(valor);
+                            _Transacao.Depositar(conta, valor);
 
                             _caixaDados.AtualizarConta(conta);
 
@@ -291,7 +293,7 @@ namespace CaixaEletronicoSQLite.Repositorios
                                 continue;
                             }
 
-                            if (!conta.Sacar(valor))
+                            if (!_Transacao.Sacar(conta, valor))
                             {
                                 Console.Clear();
                                 Console.WriteLine("Saldo insuficiente para saque!\n");
@@ -489,7 +491,7 @@ namespace CaixaEletronicoSQLite.Repositorios
                             continue;
                         }
 
-                        if (!contaTranferir.Transferir(numero3))
+                        if (!_Transacao.Transferir(contaTranferir, numero3))
                         {
                             Console.Clear();
                             Console.WriteLine("\n=========================================================");
@@ -504,7 +506,7 @@ namespace CaixaEletronicoSQLite.Repositorios
                             return;
                         }
 
-                        contaReceber.ReceberTransferencia(numero3);
+                        _Transacao.ReceberTransferencia(contaReceber, numero3);
 
                         _caixaDados.AtualizarConta(contaTranferir);
                         _caixaDados.AtualizarConta(contaReceber);
