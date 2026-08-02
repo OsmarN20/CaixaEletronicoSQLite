@@ -129,6 +129,7 @@
             comando.ExecuteNonQuery();
         }
 
+        //Adicionar método para carregar o histórico de transações de uma conta específica
         public List<string> CarregarHistorico(int numeroConta)
         {
             List<string> historico = [];
