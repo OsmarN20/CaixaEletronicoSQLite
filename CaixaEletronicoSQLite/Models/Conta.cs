@@ -47,8 +47,8 @@
             }
         }
 
-
-        public void DicionarSaldo(decimal valor)
+        
+        public void AdicionarSaldo(decimal valor)
         {
             Saldo += valor;
         }

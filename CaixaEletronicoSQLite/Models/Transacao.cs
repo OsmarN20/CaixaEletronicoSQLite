@@ -4,7 +4,7 @@
     {
         public void Depositar(Conta conta, decimal valor)
         {
-            conta.DicionarSaldo(valor);
+            conta.AdicionarSaldo(valor);
         }
 
         public bool Sacar(Conta conta, decimal valor)
@@ -42,7 +42,7 @@
 
         public void ReceberTransferencia(Conta conta, decimal valor)
         {
-            conta.DicionarSaldo(valor);
+            conta.AdicionarSaldo(valor);
         }
     }
 }
